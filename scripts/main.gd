@@ -15,7 +15,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().reload_current_scene()
 
 func _on_player_died() -> void:
-	get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6).timeout
 	get_tree().reload_current_scene()
 
 func _on_enemy_died() -> void:

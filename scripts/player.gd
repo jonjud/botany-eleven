@@ -34,12 +34,15 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			$weapon.shoot()
 
+func take_damage(_amount: int) -> void:
+	die()
 
 func remove_hp(amount: int) -> void:
 	die() #One-shot ded
 
 
 func die() -> void:
+	SignalBus.player_died.emit()
 	queue_free()
 
 
