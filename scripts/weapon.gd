@@ -18,8 +18,10 @@ func shoot() -> void:
 		return
 	
 	#create weapon
-	global_position = right_hand
-	$Sprite2D.texture = weapon_data.weapon_sprite.texture
+	global_position = get_parent().get_node("WeaponMarker").global_position
+	look_at(get_global_mouse_position())
+	$Sprite2D.flip_v = get_global_mouse_position().x < global_position.x
+	$Sprite2D.texture = weapon_data.weapon_sprite
 	visible = true
 	
 	#create bullets (Ineedmorebullets)
@@ -28,6 +30,6 @@ func shoot() -> void:
 	bullet.direction = (get_global_mouse_position() - $BulletMarker.global_position).normalized()
 	bullet.damage = weapon_data.weapon_damage
 	
-	bullet.get_node("Sprite2D").texture = weapon_data.bullets_sprite.texture
+	bullet.get_node("Sprite2D").texture = weapon_data.bullets_sprite
 	
 	get_tree().current_scene.add_child(bullet)

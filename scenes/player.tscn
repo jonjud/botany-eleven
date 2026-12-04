@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c0xfixxojsimw" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://bhnjg4lr6vkx5" path="res://assets/sprites/ratatatata.png" id="2_g2els"]
 [ext_resource type="PackedScene" uid="uid://dy5sf0oh0wa0i" path="res://scenes/weapon.tscn" id="3_qhqgy"]
+[ext_resource type="Resource" uid="uid://ck038qfaasagx" path="res://resource/weapon/banana_blasters.tres" id="4_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://c4q1pkjv2a40p" path="res://scenes/bullet.tscn" id="5_tuyoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
 size = Vector2(32, 32)
@@ -20,3 +22,5 @@ shape = SubResource("RectangleShape2D_htemk")
 position = Vector2(11, 2)
 
 [node name="weapon" parent="." unique_id=673283839 instance=ExtResource("3_qhqgy")]
+weapon_data = ExtResource("4_qlg0r")
+bullet_scene = ExtResource("5_tuyoq")
