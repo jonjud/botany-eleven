@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://cpl500chmytrh"]
 
+[ext_resource type="Script" uid="uid://u56gxxtk2j4x" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="PackedScene" uid="uid://c4q1pkjv2a40p" path="res://scenes/bullet.tscn" id="2_md0e3"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
 size = Vector2(32, 32)
 
 [node name="enemy" type="CharacterBody2D" unique_id=779800439]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_7p1mj")
+bullet_scene = ExtResource("2_md0e3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1442817409]
 anchors_preset = 8

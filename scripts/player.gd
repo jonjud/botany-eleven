@@ -36,13 +36,7 @@ func _input(event: InputEvent) -> void:
 
 
 func remove_hp(amount: int) -> void:
-	if amount < 0:
-		return
-
-	hp = max(hp - amount, 0)
-
-	if hp <= 0:
-		die()
+	die() #One-shot ded
 
 
 func die() -> void:

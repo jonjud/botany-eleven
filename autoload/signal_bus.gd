@@ -4,5 +4,7 @@ extends Node
 signal enemy_hit(amount : int)
 signal enemy_killed
 
+signal player_died
 
-signal level_passed
+signal enemy_died
+signal room_cleared
