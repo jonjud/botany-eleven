@@ -1045,3 +1045,8 @@ position = Vector2(11, 2)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2108462592]
 sprite_frames = SubResource("SpriteFrames_htemk")
 animation = &"fire_down"
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=606242772]
+position = Vector2(3, 0)
+color = Color(1, 1, 0.44705883, 0.31764707)
+polygon = PackedVector2Array(6, 0, 52, -29, 52, 27)

@@ -8,6 +8,9 @@ var frict: float = 1200.0
 var hp: int
 var stamina: int
 
+#gunrunner
+var fire_rate : float
+var firing_cooldown : float = 0.0
 
 #Animatoon
 const DIRS = ["right", "down_right", "down", "down_left",
@@ -15,6 +18,7 @@ const DIRS = ["right", "down_right", "down", "down_left",
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
 var spare_idx_for_shooting : int
 var is_shooting : bool = false
+@onready var sight_cone : Polygon2D = $Polygon2D
 
 func _ready() -> void:
 	add_to_group("player")
@@ -52,14 +56,13 @@ func handle_movement(delta: float) -> void:
 			frict * delta)
 	if not is_shooting:
 		sprite.play(state + "_" + DIRS[idx])
-	
+	sight_cone.rotation = aim_dir.angle()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			is_shooting = true
 			sprite.play("fire_"+DIRS[spare_idx_for_shooting])
-
 			print("Shoot Weapon")
 
 func _on_animation_finished() -> void:

@@ -9,11 +9,17 @@ var to_keep : Dictionary =  {
 
 var weapons : Array = []
 var current_stage : int = 1
+var weapon_index : int = 0
+
+func current_weapon() -> WeaponData:
+	if weapons.is_empty():
+		return null
+	return weapons[weapon_index] #return what is usin and hussin
 
 func reset_all() -> void:
 	to_keep = {
-		"max_hp": 100,
-		"max_stamina": 100,
+		"max hp": 100,
+		"max stamina": 100,
 		"money": 0,
 	}
 	weapons.clear()

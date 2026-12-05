@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0u05jq0mgn7g"
-path="res://.godot/imported/banana-blaster.png-3fe15efa1f393f6622b54eaefa14e48f.ctex"
+uid="uid://b03heikk3tk1a"
+path="res://.godot/imported/rake.png-ecfc161ab17186b5e5168c48698257e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/banana-blaster.png"
-dest_files=["res://.godot/imported/banana-blaster.png-3fe15efa1f393f6622b54eaefa14e48f.ctex"]
+source_file="res://assets/sprites/melee/rake.png"
+dest_files=["res://.godot/imported/rake.png-ecfc161ab17186b5e5168c48698257e8.ctex"]
 
 [params]
 

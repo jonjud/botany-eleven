@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2u6mw2a3fqug"
-path="res://.godot/imported/banana_bullet.png-c1739ac7773c37bede6a99f124d3527d.ctex"
+uid="uid://bmighjvml2f1t"
+path="res://.godot/imported/corn_bullet.png-ae80f6771dfb9309c2425fed3b4cf1c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/banana_bullet.png"
-dest_files=["res://.godot/imported/banana_bullet.png-c1739ac7773c37bede6a99f124d3527d.ctex"]
+source_file="res://assets/sprites/ranged/corn_bullet.png"
+dest_files=["res://.godot/imported/corn_bullet.png-ae80f6771dfb9309c2425fed3b4cf1c0.ctex"]
 
 [params]
 

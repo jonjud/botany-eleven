@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u56gxxtk2j4x" path="res://scripts/enemy.gd" id="1_7p1mj"]
 [ext_resource type="PackedScene" uid="uid://c4q1pkjv2a40p" path="res://scenes/bullet.tscn" id="2_md0e3"]
-[ext_resource type="Texture2D" uid="uid://c2u6mw2a3fqug" path="res://assets/sprites/banana_bullet.png" id="3_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://c2u6mw2a3fqug" path="res://assets/sprites/ranged/banana_bullet.png" id="3_4ra3w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
 size = Vector2(32, 32)
