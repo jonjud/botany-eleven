@@ -24,5 +24,5 @@ func _on_body_entered(body : Node2D) -> void:
 	if body.is_in_group(target_group) and body.has_method("take_damage"):
 		body.take_damage(damage)
 		if pierce:
-			return          # ทะลุศัตรู บินต่อ
-	queue_free()            # ชนกำแพง/ของอื่น หายเสมอ
+			return          # penetrate and not free itself
+	queue_free()            # free itself if not penetrate

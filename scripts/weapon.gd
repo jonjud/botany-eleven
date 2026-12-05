@@ -1,6 +1,9 @@
 extends RefCounted
 class_name Weapon
 
+#ammo
+signal ammo_changed
+
 var data : WeaponData
 var cooldown : float = 0.0
 var ammo : int
@@ -28,6 +31,7 @@ func can_fire() -> bool:
 func on_fired() -> void:
 	cooldown = 1.0 / data.fire_rate
 	ammo -= data.ammo_per_firing
+	ammo_changed.emit()
 
 func start_reload() -> void:
 	if is_reloading() or ammo >= data.max_ammo or reserve <= 0:
@@ -39,3 +43,4 @@ func _finish_reload() -> void:
 	var take : int = min(data.max_ammo - ammo, reserve)
 	ammo += take
 	reserve -= take
+	ammo_changed.emit()

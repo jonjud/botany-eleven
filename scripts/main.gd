@@ -5,7 +5,12 @@ var enemies_left : int = 0
 func _ready() -> void:
 	GameManager.weapons.clear()
 	#use weapon refcounted to make the weapon as the script that have calculated and implemented required value what we do is just use them here
-	GameManager.weapons.append(Weapon.new(preload("res://resource/weapon/cactus_shotgun.tres")))
+	GameManager.weapons.append(Weapon.new(preload("res://resource/weapon/banana_blasters.tres")))
+	GameManager.weapons_changed.emit()
+	var p : WeaponPickup = preload("res://scenes/weapon_pickup.tscn").instantiate()
+	p.setup(Weapon.new(preload("res://resource/weapon/cactus_shotgun.tres")))
+	p.global_position = Vector2(300, 300)
+	add_child(p)
 	SignalBus.player_died.connect(_on_player_died)
 	enemies_left = get_tree().get_nodes_in_group("enemy").size()
 	SignalBus.enemy_died.connect(_on_enemy_died)

@@ -1,6 +1,8 @@
 extends Node
 #GameManager Autoload
 
+signal weapons_changed
+
 var to_keep : Dictionary =  {
 	"max hp" : 100,
 	"max stamina" : 100,
@@ -25,3 +27,9 @@ func reset_all() -> void:
 	}
 	weapons.clear()
 	current_stage = 1
+
+func switch_weapon(index : int) -> void:
+	if index < 0 or index >= weapons.size() or index == weapon_index:
+		return
+	weapon_index = index
+	weapons_changed.emit()
