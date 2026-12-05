@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 #cast ray to see if enemy can see player
 func _can_see_player() -> bool:
 	if global_position.distance_to(player.global_position) > sight_range:
-		return false
+		return false #positioned too far (further than sight)
 	#Set query to see if that raycast hit was 1
 	var query := PhysicsRayQueryParameters2D.create(
 		global_position, player.global_position, 3, [get_rid()] #1+2 = 3 (count just player and wal , not itself)
