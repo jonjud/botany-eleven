@@ -8,6 +8,7 @@ var frict: float = 1200.0
 var hp: int
 var stamina: int
 
+
 #Animatoon
 const DIRS = ["right", "down_right", "down", "down_left",
 	"left", "up_left", "up", "up_right"]
