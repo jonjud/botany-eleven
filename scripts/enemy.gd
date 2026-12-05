@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var bullet_scene : PackedScene
 @export var bullet_texture : Texture2D
-@export var sight_range : float = 400.0
+@export var sight_range : float = 400.0 #If is in the 400 pixel around enemy , they will see us (If no wall was block their sight)
 @export var fire_cooldown : float = 1.0
 @export var reaction_time : float = 0.4 #Time till alert
 
@@ -16,15 +16,16 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(player):
+	if not is_instance_valid(player): #Return true if it's valid like not got deleted from memory
 		return
-	var sees := _can_see_player()
+	var sees : bool = _can_see_player()
 	if sees:
 		seen_time += delta
 		if seen_time >= reaction_time and can_shoot:
 			_shoot()
 	else:
 		seen_time = 0.0
+
 #cast ray to see if enemy can see player
 func _can_see_player() -> bool:
 	if global_position.distance_to(player.global_position) > sight_range:

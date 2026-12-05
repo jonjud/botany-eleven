@@ -10,10 +10,6 @@ var to_keep : Dictionary =  {
 var weapons : Array = []
 var current_stage : int = 1
 
-
-
-
-
 func reset_all() -> void:
 	to_keep = {
 		"max_hp": 100,
