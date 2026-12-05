@@ -11,6 +11,7 @@ var stamina: int
 #gunrunner
 var fire_rate : float
 var firing_cooldown : float = 0.0
+@export var bullet_scene : PackedScene
 
 #Animatoon
 const DIRS = ["right", "down_right", "down", "down_left",
@@ -58,12 +59,7 @@ func handle_movement(delta: float) -> void:
 		sprite.play(state + "_" + DIRS[idx])
 	sight_cone.rotation = aim_dir.angle()
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			is_shooting = true
-			sprite.play("fire_"+DIRS[spare_idx_for_shooting])
-			print("Shoot Weapon")
+
 
 func _on_animation_finished() -> void:
 	is_shooting = false
@@ -82,3 +78,36 @@ func die() -> void:
 func _physics_process(delta: float) -> void:
 	handle_movement(delta)
 	move_and_slide()
+	
+	var w : Weapon = GameManager.current_weapon()
+	if w == null:
+		return
+	w.tick(delta)
+	var holding := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	if holding and w.can_fire():
+		fire(w)
+	elif holding and w.ammo < w.data.ammo_per_firing:
+		w.start_reload()    # กระสุนหมดแล้วกด = รีโหลดอัตโนมัติ
+	
+
+func fire(w : Weapon) -> void:
+	w.on_fired()
+	is_shooting = true
+	sprite.play("fire_" + DIRS[spare_idx_for_shooting])
+	print(w.ammo, " / ", w.reserve)   # ไว้ดูค่าชั่วคราว จนกว่าจะมี HUD
+
+	var base : Vector2 = (get_global_mouse_position() - global_position).normalized()
+	for i in w.data.pellets:
+		var offset := deg_to_rad(randf_range(-w.data.spread_degrees, w.data.spread_degrees) * 0.5)
+		_spawn_bullet(w, base.rotated(offset))
+
+func _spawn_bullet(w : Weapon, dir : Vector2) -> void:
+	var b : Bullet = bullet_scene.instantiate()
+	b.global_position = global_position + dir * 16.0
+	b.direction = dir
+	b.speed = w.data.bullets_speed
+	b.lifetime = w.data.bullet_life_time
+	b.pierce = w.data.is_penetrative
+	b.get_node("Sprite2D").texture = w.data.bullets_sprite
+	get_tree().current_scene.add_child(b)
+	

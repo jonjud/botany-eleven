@@ -12,4 +12,5 @@ weapon_desc = "It's a banana that cna shoot."
 weapon_area_of_effect = 1
 bullets_sprite = ExtResource("1_lj61u")
 fire_rate = 2.5
+bullet_life_time = 1.5
 metadata/_custom_type_script = "uid://b003xq2blulfs"

@@ -10,6 +10,6 @@ weapon_sprite = ExtResource("3_vnfik")
 weapon_name = "Durain Launcher"
 weapon_desc = "It's rocket launcher made by Durian"
 bullets_sprite = ExtResource("1_0g31p")
-bullet_speed = 350.0
 fire_rate = 0.5
+bullet_life_time = 2.0
 metadata/_custom_type_script = "uid://b003xq2blulfs"

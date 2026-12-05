@@ -10,5 +10,6 @@ weapon_sprite = ExtResource("2_rhvyd")
 weapon_name = "Venus Sniper"
 weapon_desc = "A Penetrative Sniper hehe"
 bullets_sprite = ExtResource("1_ug3eu")
+bullet_life_time = 2.5
 is_penetrative = true
 metadata/_custom_type_script = "uid://b003xq2blulfs"

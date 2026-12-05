@@ -1,35 +1,41 @@
-extends Node2D
+extends RefCounted
+class_name Weapon
 
+var data : WeaponData
+var cooldown : float = 0.0
+var ammo : int
+var reserve : int
+var reload_left : float = 0.0
 
-@export var weapon_data : WeaponData
-@export var bullet_scene : PackedScene
+func _init(p_data : WeaponData) -> void:
+	data = p_data
+	ammo = data.max_ammo
+	reserve = data.reserve_ammo
 
-var right_hand : Vector2
-var enemy_pointo : Vector2
+func tick(delta : float) -> void:
+	cooldown = max(cooldown - delta, 0.0)
+	if reload_left > 0.0:
+		reload_left -= delta
+		if reload_left <= 0.0:
+			_finish_reload()
 
-func _ready() -> void:
-	visible = false
+func is_reloading() -> bool:
+	return reload_left > 0.0
 
-func _setup(p_right_hand : Vector2) -> void:
-	right_hand = p_right_hand
+func can_fire() -> bool:
+	return cooldown <= 0.0 and not is_reloading() and ammo >= data.ammo_per_firing
 
-func shoot() -> void:
-	if weapon_data == null:
+func on_fired() -> void:
+	cooldown = 1.0 / data.fire_rate
+	ammo -= data.ammo_per_firing
+
+func start_reload() -> void:
+	if is_reloading() or ammo >= data.max_ammo or reserve <= 0:
 		return
-	
-	#create weapon
-	global_position = get_parent().get_node("WeaponMarker").global_position
-	look_at(get_global_mouse_position())
-	$Sprite2D.flip_v = get_global_mouse_position().x < global_position.x
-	$Sprite2D.texture = weapon_data.weapon_sprite
-	visible = true
-	
-	#create bullets (Ineedmorebullets)
-	var bullet : Bullet = bullet_scene.instantiate()
-	bullet.global_position = $BulletMarker.global_position
-	bullet.direction = (get_global_mouse_position() - $BulletMarker.global_position).normalized()
-	bullet.damage = weapon_data.weapon_damage
-	
-	bullet.get_node("Sprite2D").texture = weapon_data.bullets_sprite
-	
-	get_tree().current_scene.add_child(bullet)
+	reload_left = data.reload_time
+
+func _finish_reload() -> void:
+	reload_left = 0.0
+	var take : int = min(data.max_ammo - ammo, reserve)
+	ammo += take
+	reserve -= take

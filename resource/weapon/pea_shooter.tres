@@ -11,4 +11,5 @@ weapon_name = "Pea Shooter"
 weapon_desc = "shootapea"
 bullets_sprite = ExtResource("1_elp0t")
 fire_rate = 4.0
+bullet_life_time = 1.2
 metadata/_custom_type_script = "uid://b003xq2blulfs"
